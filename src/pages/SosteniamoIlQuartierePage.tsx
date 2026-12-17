@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Users, Briefcase, Phone, Mail, MessageCircle, ArrowRight, CheckCircle, MapPin, Target, FileText, Compass, Award, Hammer, ChefHat, Music, Wrench, LifeBuoy, HeartPulse, Monitor, Sprout, Dumbbell, Video, Printer, Handshake } from 'lucide-react';
+import { Users, Briefcase, Phone, Mail, MessageCircle, ArrowRight, CheckCircle, MapPin, Target, FileText, Compass, Award, Hammer, ChefHat, Music, Wrench, LifeBuoy, HeartPulse, Monitor, Sprout, Dumbbell, Video, Printer, Handshake, Landmark, Images, ExternalLink } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import FadeInSection from '../components/FadeInSection';
 import { CONTACT_INFO } from '../constants';
@@ -246,6 +246,40 @@ const SosteniamoIlQuartierePage = () => {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              <h2 className="text-3xl font-bold text-gray-800 mb-6">Sul sito della Città Metropolitana di Napoli</h2>
+              <div className="grid md:grid-cols-2 gap-6 mb-12">
+                <a
+                  href="https://www.cittametropolitana.na.it/il-progetto"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start bg-gray-900 text-white rounded-xl p-6 hover:bg-gray-800 transition-colors"
+                >
+                  <Landmark className="h-8 w-8 text-orange-300 mr-4 flex-shrink-0 mt-1" />
+                  <div>
+                    <h3 className="text-lg font-bold mb-1">Il progetto</h3>
+                    <p className="text-gray-300 text-sm mb-3">La pagina ufficiale di SosteniAMO il Quartiere: obiettivi, quartieri, rete e laboratori.</p>
+                    <span className="inline-flex items-center text-sm font-medium text-orange-200 group-hover:text-white">
+                      cittametropolitana.na.it <ExternalLink className="ml-2 h-4 w-4" />
+                    </span>
+                  </div>
+                </a>
+                <a
+                  href="https://www.cittametropolitana.na.it/storie-e-immagini"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start bg-gray-900 text-white rounded-xl p-6 hover:bg-gray-800 transition-colors"
+                >
+                  <Images className="h-8 w-8 text-orange-300 mr-4 flex-shrink-0 mt-1" />
+                  <div>
+                    <h3 className="text-lg font-bold mb-1">Storie e immagini</h3>
+                    <p className="text-gray-300 text-sm mb-3">La galleria fotografica dei laboratori e degli incontri nei territori.</p>
+                    <span className="inline-flex items-center text-sm font-medium text-orange-200 group-hover:text-white">
+                      Guarda la gallery <ExternalLink className="ml-2 h-4 w-4" />
+                    </span>
+                  </div>
+                </a>
               </div>
 
               <h2 className="text-3xl font-bold text-gray-800 mb-6">Riferimenti del progetto</h2>

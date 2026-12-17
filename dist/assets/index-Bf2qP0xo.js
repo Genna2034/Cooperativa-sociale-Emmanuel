@@ -1,5 +1,5 @@
 import { r as reactExports, a as reactDomExports, u as useLocation, L as Link, R as React, b as Routes, c as Route, B as BrowserRouter } from "./vendor-YUcNgLQ_.js";
-import { X, M as Menu, P as Phone, a as Mail, H as Heart, b as MapPin, S as Settings, E as Eye, V as Volume2, c as MessageCircle, d as Send, e as ExternalLink, C as Calendar, A as ArrowRight, f as CheckCircle, g as AlertCircle, h as Shield, i as Award, U as Users, j as Stethoscope, B as BookOpen, k as HeartHandshake, l as Briefcase, m as Home, n as ChevronRight, G as GraduationCap, T as Target, Q as Quote, o as Plus, p as Star, q as Clock, r as User, s as Upload, F as FileText, t as Cookie, u as BarChart, v as ArrowLeft, w as Baby, x as Sparkles, y as TreePine, z as Sun, D as Music, I as Palette, J as Globe, K as Activity, L as TrendingUp, N as Tv, O as Handshake, R as Compass, W as Hammer, Y as ChefHat, Z as Wrench, _ as LifeBuoy, $ as HeartPulse, a0 as Monitor, a1 as Sprout, a2 as Dumbbell, a3 as Video, a4 as Printer, a5 as Landmark, a6 as Accessibility, a7 as Mic, a8 as Drama, a9 as Camera, aa as Wheat, ab as Database, ac as PartyPopper, ad as HandHeart, ae as School, af as Code2, ag as Smartphone, ah as Workflow, ai as ShieldCheck } from "./icons-0KgTba_2.js";
+import { X, M as Menu, P as Phone, a as Mail, H as Heart, b as MapPin, S as Settings, E as Eye, V as Volume2, c as MessageCircle, d as Send, e as ExternalLink, C as Calendar, A as ArrowRight, f as CheckCircle, g as AlertCircle, h as Shield, i as Award, U as Users, j as Stethoscope, B as BookOpen, k as HeartHandshake, l as Briefcase, m as Home, n as ChevronRight, G as GraduationCap, T as Target, Q as Quote, o as Plus, p as Star, q as Clock, r as User, s as Upload, F as FileText, t as Cookie, u as BarChart, v as ArrowLeft, w as Baby, x as Sparkles, y as TreePine, z as Sun, D as Music, I as Palette, J as Globe, K as Activity, L as TrendingUp, N as Tv, O as Handshake, R as Landmark, W as Images, Y as Compass, Z as Hammer, _ as ChefHat, $ as Wrench, a0 as LifeBuoy, a1 as HeartPulse, a2 as Monitor, a3 as Sprout, a4 as Dumbbell, a5 as Video, a6 as Printer, a7 as Accessibility, a8 as Mic, a9 as Drama, aa as Camera, ab as Wheat, ac as Database, ad as PartyPopper, ae as HandHeart, af as School, ag as Code2, ah as Smartphone, ai as Workflow, aj as ShieldCheck } from "./icons-DOPSQfmH.js";
 import { H as Helmet, a as HelmetProvider } from "./helmet-CbYJNCLo.js";
 import { e as emailjs } from "./emailjs-kHGuofjF.js";
 (function polyfill() {
@@ -7390,6 +7390,49 @@ const SosteniamoIlQuartierePage = () => {
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm text-gray-500", children: t.note })
           ] })
         ] }, index)) }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl font-bold text-gray-800 mb-6", children: "Sul sito della Città Metropolitana di Napoli" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid md:grid-cols-2 gap-6 mb-12", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "a",
+            {
+              href: "https://www.cittametropolitana.na.it/il-progetto",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "group flex items-start bg-gray-900 text-white rounded-xl p-6 hover:bg-gray-800 transition-colors",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Landmark, { className: "h-8 w-8 text-orange-300 mr-4 flex-shrink-0 mt-1" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-lg font-bold mb-1", children: "Il progetto" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-300 text-sm mb-3", children: "La pagina ufficiale di SosteniAMO il Quartiere: obiettivi, quartieri, rete e laboratori." }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center text-sm font-medium text-orange-200 group-hover:text-white", children: [
+                    "cittametropolitana.na.it ",
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(ExternalLink, { className: "ml-2 h-4 w-4" })
+                  ] })
+                ] })
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "a",
+            {
+              href: "https://www.cittametropolitana.na.it/storie-e-immagini",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "group flex items-start bg-gray-900 text-white rounded-xl p-6 hover:bg-gray-800 transition-colors",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Images, { className: "h-8 w-8 text-orange-300 mr-4 flex-shrink-0 mt-1" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-lg font-bold mb-1", children: "Storie e immagini" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-300 text-sm mb-3", children: "La galleria fotografica dei laboratori e degli incontri nei territori." }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "inline-flex items-center text-sm font-medium text-orange-200 group-hover:text-white", children: [
+                    "Guarda la gallery ",
+                    /* @__PURE__ */ jsxRuntimeExports.jsx(ExternalLink, { className: "ml-2 h-4 w-4" })
+                  ] })
+                ] })
+              ]
+            }
+          )
+        ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl font-bold text-gray-800 mb-6", children: "Riferimenti del progetto" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white border-2 border-orange-100 rounded-xl p-8 mb-12", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center mb-4", children: [

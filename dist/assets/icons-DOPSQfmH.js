@@ -517,6 +517,18 @@ const Home = createLucideIcon("Home", [
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
+const Images = createLucideIcon("Images", [
+  ["path", { d: "M18 22H4a2 2 0 0 1-2-2V6", key: "pblm9e" }],
+  ["path", { d: "m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18", key: "nf6bnh" }],
+  ["circle", { cx: "12", cy: "8", r: "2", key: "1822b1" }],
+  ["rect", { width: "16", height: "16", x: "6", y: "2", rx: "2", key: "12espp" }]
+]);
+/**
+ * @license lucide-react v0.344.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
 const Landmark = createLucideIcon("Landmark", [
   ["line", { x1: "3", x2: "21", y1: "22", y2: "22", key: "j8o0r" }],
   ["line", { x1: "6", x2: "6", y1: "18", y2: "11", key: "10tf0k" }],
@@ -1093,7 +1105,7 @@ const X = createLucideIcon("X", [
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
 ]);
 export {
-  HeartPulse as $,
+  Wrench as $,
   ArrowRight as A,
   BookOpen as B,
   Calendar as C,
@@ -1111,36 +1123,37 @@ export {
   Handshake as O,
   Phone as P,
   Quote as Q,
-  Compass as R,
+  Landmark as R,
   Settings as S,
   Target as T,
   Users as U,
   Volume2 as V,
-  Hammer as W,
+  Images as W,
   X,
-  ChefHat as Y,
-  Wrench as Z,
-  LifeBuoy as _,
+  Compass as Y,
+  Hammer as Z,
+  ChefHat as _,
   Mail as a,
-  Monitor as a0,
-  Sprout as a1,
-  Dumbbell as a2,
-  Video as a3,
-  Printer as a4,
-  Landmark as a5,
-  Accessibility as a6,
-  Mic as a7,
-  Drama as a8,
-  Camera as a9,
-  Wheat as aa,
-  Database as ab,
-  PartyPopper as ac,
-  HandHeart as ad,
-  School as ae,
-  Code2 as af,
-  Smartphone as ag,
-  Workflow as ah,
-  ShieldCheck as ai,
+  LifeBuoy as a0,
+  HeartPulse as a1,
+  Monitor as a2,
+  Sprout as a3,
+  Dumbbell as a4,
+  Video as a5,
+  Printer as a6,
+  Accessibility as a7,
+  Mic as a8,
+  Drama as a9,
+  Camera as aa,
+  Wheat as ab,
+  Database as ac,
+  PartyPopper as ad,
+  HandHeart as ae,
+  School as af,
+  Code2 as ag,
+  Smartphone as ah,
+  Workflow as ai,
+  ShieldCheck as aj,
   MapPin as b,
   MessageCircle as c,
   Send as d,
