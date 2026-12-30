@@ -4,7 +4,7 @@ import { CheckCircle, Phone, Clock, Users, Stethoscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import FadeInSection from '../components/FadeInSection';
-import { CONTACT_INFO } from '../constants';
+import { CONTACT_INFO, SHOW_PRIVATE_SERVICES } from '../constants';
 
 const InfermiereDomicilioPage = () => {
   const services = [
@@ -47,6 +47,7 @@ const InfermiereDomicilioPage = () => {
       answer: 'Sì. Tramite l\'Assistenza Domiciliare Integrata (ADI) l\'ASL Napoli 1 Centro, l\'ASL Napoli 2 Nord e l\'ASL Napoli 3 Sud garantiscono gratuitamente le prestazioni infermieristiche a domicilio agli aventi diritto. La richiesta parte dal medico di famiglia; la Cooperativa Emmanuel è ente accreditato dalla Regione Campania e può essere scelta come erogatore del servizio.'
     },
     {
+      private: true,
       question: 'Qual è la differenza tra infermiere ASL e infermiere privato?',
       answer: 'L\'infermiere tramite ASL (ADI) è gratuito ma richiede la prescrizione del medico e l\'autorizzazione del Distretto, con tempi di alcuni giorni. L\'infermiere privato si attiva in 24-48 ore senza prescrizione, con tariffe concordate. Molte famiglie iniziano con il servizio privato in attesa dell\'attivazione dell\'ADI.'
     },
@@ -63,7 +64,7 @@ const InfermiereDomicilioPage = () => {
   const schemaFAQ = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    'mainEntity': faqs.map(faq => ({
+    'mainEntity': faqs.filter((f) => SHOW_PRIVATE_SERVICES || !('private' in f && f.private)).map(faq => ({
       '@type': 'Question',
       'name': faq.question,
       'acceptedAnswer': {
@@ -90,8 +91,8 @@ const InfermiereDomicilioPage = () => {
   return (
     <>
       <Helmet>
-        <title>Infermiere a Domicilio Napoli – tramite ASL (ADI) o privato | Emmanuel</title>
-        <meta name="description" content="Infermiere a domicilio a Napoli: gratuito tramite ASL con l'ADI per gli aventi diritto, oppure privato in 24-48 ore. Medicazioni, terapie, prelievi, monitoraggio. Cooperativa Emmanuel accreditata Regione Campania." />
+        <title>Infermiere a Domicilio Napoli – tramite ASL (ADI) | Cooperativa Emmanuel</title>
+        <meta name="description" content="Infermiere a domicilio a Napoli tramite ASL con l'Assistenza Domiciliare Integrata (ADI), gratuito per gli aventi diritto. Medicazioni, terapie, prelievi, monitoraggio. Cooperativa Emmanuel accreditata Regione Campania." />
         <meta name="keywords" content="infermiere domicilio ASL Napoli, infermiere a domicilio Napoli, assistenza infermieristica domiciliare Napoli, infermiere ADI Napoli, infermiere domicilio Napoli, infermiere a casa Napoli, assistenza infermieristica domiciliare, cure infermieristiche Napoli" />
         <link rel="canonical" href="https://cooperativaemmanuel.it/infermiere-domicilio-napoli" />
 
@@ -125,8 +126,8 @@ const InfermiereDomicilioPage = () => {
 
         <FadeInSection>
           <section className="mb-16 bg-blue-50 rounded-lg p-8 md:p-10">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">Infermiere a domicilio tramite ASL Napoli (ADI) o privato</h2>
-            <div className="grid md:grid-cols-2 gap-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Infermiere a domicilio tramite ASL Napoli (ADI)</h2>
+            <div className={`grid gap-8 ${SHOW_PRIVATE_SERVICES ? 'md:grid-cols-2' : ''}`}>
               <div className="bg-white rounded-lg p-6 shadow">
                 <h3 className="text-xl font-bold text-gray-900 mb-3">Tramite ASL: gratuito con l'ADI</h3>
                 <p className="text-gray-700 mb-3">
@@ -138,16 +139,18 @@ const InfermiereDomicilioPage = () => {
                 </p>
                 <Link to="/come-richiedere-adi" className="text-blue-700 underline font-medium">Come richiedere l'ADI all'ASL →</Link>
               </div>
+              {SHOW_PRIVATE_SERVICES && (
               <div className="bg-white rounded-lg p-6 shadow">
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Privato: attivo in 24-48 ore</h3>
-                <p className="text-gray-700 mb-3">
-                  Senza prescrizione e senza attese: un infermiere della cooperativa viene a casa per <strong>medicazioni, terapie iniettive e infusionali, prelievi, gestione cateteri e stomie, monitoraggio dei parametri</strong>, anche la sera e nei festivi.
-                </p>
-                <p className="text-gray-700 mb-3">
-                  È la soluzione ideale per esigenze brevi, per chi non ha i requisiti ADI o nell'attesa che l'ASL autorizzi il servizio.
-                </p>
-                <a href={`tel:${CONTACT_INFO.phone}`} className="text-blue-700 underline font-medium">Chiama {CONTACT_INFO.phone} →</a>
-              </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">Privato: attivo in 24-48 ore</h3>
+                  <p className="text-gray-700 mb-3">
+                    Senza prescrizione e senza attese: un infermiere della cooperativa viene a casa per <strong>medicazioni, terapie iniettive e infusionali, prelievi, gestione cateteri e stomie, monitoraggio dei parametri</strong>, anche la sera e nei festivi.
+                  </p>
+                  <p className="text-gray-700 mb-3">
+                    È la soluzione ideale per esigenze brevi, per chi non ha i requisiti ADI o nell'attesa che l'ASL autorizzi il servizio.
+                  </p>
+                  <a href={`tel:${CONTACT_INFO.phone}`} className="text-blue-700 underline font-medium">Chiama {CONTACT_INFO.phone} →</a>
+                </div>
+              )}
             </div>
           </section>
         </FadeInSection>
@@ -233,7 +236,7 @@ const InfermiereDomicilioPage = () => {
           <section className="mb-16">
             <h2 className="text-3xl font-bold text-gray-900 mb-10">Domande Frequenti su Infermieri a Domicilio</h2>
             <div className="space-y-6">
-              {faqs.map((faq, index) => (
+              {faqs.filter((f) => SHOW_PRIVATE_SERVICES || !('private' in f && f.private)).map((faq, index) => (
                 <details key={index} className="bg-white rounded-lg shadow p-6 cursor-pointer hover:shadow-lg transition-shadow group">
                   <summary className="font-bold text-gray-900 text-lg flex items-center justify-between">
                     {faq.question}

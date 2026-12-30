@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Stethoscope, Home, Heart, Users, Clock, Shield, ArrowRight, CheckCircle, BookOpen, GraduationCap, Target, Briefcase } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import FadeInSection from '../components/FadeInSection';
-import { ADI_SERVICES, EXTRA_SERVICES, EDUCATIONAL_SERVICES } from '../constants';
+import { ADI_SERVICES, EXTRA_SERVICES, EDUCATIONAL_SERVICES, SHOW_PRIVATE_SERVICES } from '../constants';
 import ProjectCard from '../components/ProjectCard';
 import { PROJECTS } from '../constants/projects';
 import { srcSetFor, CARD_SIZES } from '../utils/imageSrcSet';
@@ -33,6 +33,7 @@ const ServicesPage = () => {
     },
     {
       icon: Home,
+      private: true,
       title: 'Assistenza Privata Domiciliare',
       description: 'Servizi di supporto quotidiano per anziani e persone con disabilità, personalizzati sulle esigenze familiari.',
       services: EXTRA_SERVICES,
@@ -165,8 +166,8 @@ const ServicesPage = () => {
       {/* Servizi Principali */}
       <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {serviceCategories.map((category, index) => {
+          <div className={`grid grid-cols-1 ${SHOW_PRIVATE_SERVICES ? 'lg:grid-cols-3' : 'lg:grid-cols-2'} gap-8`}>
+            {serviceCategories.filter((category) => SHOW_PRIVATE_SERVICES || !('private' in category && category.private)).map((category, index) => {
               const c = COLOR_STYLES[category.color];
               return (
               <FadeInSection key={index} direction="up" delay={index * 200}>

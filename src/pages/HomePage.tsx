@@ -144,7 +144,6 @@ const HomePage = () => {
               "@id": "https://cooperativaemmanuel.it/#localbusiness",
               "name": "Cooperativa Sociale Emmanuel",
               "image": { "@id": "https://cooperativaemmanuel.it/#logo" },
-              "priceRange": "€€",
               "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Napoli",

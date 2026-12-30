@@ -114,6 +114,7 @@ const ADI_SERVICES = [
   "Educazione sanitaria al caregiver",
   "Somministrazione farmaci"
 ];
+const SHOW_PRIVATE_SERVICES = false;
 const EXTRA_SERVICES = [
   "Assistenza alla persona (igiene, pasti, deambulazione)",
   "Compagnia e sorveglianza domiciliare",
@@ -740,14 +741,14 @@ const ChatWidget = () => {
   const quickReplies = [
     "Informazioni sui servizi ADI",
     "Come prenotare una visita",
-    "Costi e tariffe",
+    "Costi dell'ADI",
     "Orari di apertura",
     "Contatti diretti"
   ];
   const autoResponses = {
     "informazioni sui servizi adi": "La Cooperativa Emmanuel offre servizi di Assistenza Domiciliare Integrata accreditati con la Regione Campania. I servizi includono visite mediche, assistenza infermieristica, fisioterapia e supporto psicologico. Vuoi maggiori dettagli su un servizio specifico?",
     "come prenotare una visita": "Puoi prenotare una visita in diversi modi: 1) Online tramite il nostro modulo di prenotazione 2) Chiamando il +39 081 7877064 3) Inviando una email a cooperativa.emmanuel@outlook.it. La prima consulenza è sempre gratuita!",
-    "costi e tariffe": "I servizi ADI sono gratuiti per gli aventi diritto con prescrizione medica. Per i servizi privati, offriamo tariffe competitive e trasparenti. Contattaci per un preventivo personalizzato gratuito.",
+    "costi dell'adi": "L'Assistenza Domiciliare Integrata (ADI) è a carico del Servizio Sanitario Nazionale ed è gratuita per gli aventi diritto: la richiesta parte dal medico di famiglia e viene autorizzata dall'ASL. Contattaci e ti spieghiamo come attivarla.",
     "orari di apertura": "Siamo aperti dal Lunedì al Venerdì dalle 9:00 alle 18:00 e il Sabato dalle 9:00 alle 13:00. Per emergenze, abbiamo un servizio di reperibilità 24/7.",
     "contatti diretti": `Puoi contattarci direttamente: 📞 ${CONTACT_INFO.phone} ✉️ ${CONTACT_INFO.email}. Siamo sempre disponibili per aiutarti!`
   };
@@ -1786,7 +1787,6 @@ const HomePage = () => {
             "@id": "https://cooperativaemmanuel.it/#localbusiness",
             "name": "Cooperativa Sociale Emmanuel",
             "image": { "@id": "https://cooperativaemmanuel.it/#logo" },
-            "priceRange": "€€",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Napoli",
@@ -2062,6 +2062,7 @@ const ServicesPage = () => {
     },
     {
       icon: Home,
+      private: true,
       title: "Assistenza Privata Domiciliare",
       description: "Servizi di supporto quotidiano per anziani e persone con disabilità, personalizzati sulle esigenze familiari.",
       services: EXTRA_SERVICES,
@@ -2188,7 +2189,7 @@ const ServicesPage = () => {
         keywords: "assistenza domiciliare, ADI Campania, servizi educativi, doposcuola napoli, tutoraggio, assistenza scolastica, fisioterapia domiciliare, infermiere a domicilio, supporto psicologico"
       }
     ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "py-16 md:py-24 bg-white", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 md:px-6", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 lg:grid-cols-3 gap-8", children: serviceCategories.map((category, index) => {
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "py-16 md:py-24 bg-white", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 md:px-6", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: `grid grid-cols-1 ${"lg:grid-cols-2"} gap-8`, children: serviceCategories.filter((category) => !("private" in category && category.private)).map((category, index) => {
       const c = COLOR_STYLES[category.color];
       return /* @__PURE__ */ jsxRuntimeExports.jsx(FadeInSection, { direction: "up", delay: index * 200, children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `${c.card} rounded-xl shadow-lg p-8 border-t-4 h-full`, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mb-6", children: [
@@ -5092,7 +5093,7 @@ const ADINapoliPage = () => {
     },
     {
       question: "Quanto tempo prima iniziano i servizi?",
-      answer: "Con SSN: 5-10 giorni lavorativi dopo autorizzazione ASL. Percorso privato: entro 24-48 ore dal primo contatto."
+      answer: "In genere 5-10 giorni lavorativi dopo l'autorizzazione dell'ASL. Dal primo contatto ti seguiamo in tutti i passaggi per accelerare l'attivazione."
     },
     {
       question: "Quali professionisti intervengono?",
@@ -5227,9 +5228,7 @@ const ADINapoliPage = () => {
           ] })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-gray-700", children: [
-          "Se i requisiti per l'ADI non sono presenti, o nell'attesa dell'autorizzazione, è possibile attivare ",
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/infermiere-domicilio-napoli", className: "text-blue-700 underline font-medium", children: "l'infermiere a domicilio in forma privata" }),
-          " entro 24-48 ore. Qui trovi la ",
+          "Qui trovi la ",
           /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/come-richiedere-adi", className: "text-blue-700 underline font-medium", children: "procedura completa per richiedere l'ADI in Campania" }),
           "."
         ] })
@@ -5314,7 +5313,7 @@ const ADINapoliPage = () => {
             /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-700", children: "Pozzuoli, Portici, Ercolano, Torre del Greco, Giugliano in Campania, Casoria, Afragola, Acerra, Frattamaggiore, Frattaminore" })
           ] })
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-600 mt-6", children: "Garantiamo intervento rapido (24-48 ore) su tutto il territorio con team coordinati e professionali." })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-600 mt-6", children: "Interveniamo su tutto il territorio con team coordinati e professionali." })
       ] }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(FadeInSection, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg p-12 text-center mb-16", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl font-bold mb-4", children: "Inizia Oggi la Tua Assistenza Domiciliare" }),
@@ -5390,6 +5389,7 @@ const InfermiereDomicilioPage = () => {
       answer: "Sì. Tramite l'Assistenza Domiciliare Integrata (ADI) l'ASL Napoli 1 Centro, l'ASL Napoli 2 Nord e l'ASL Napoli 3 Sud garantiscono gratuitamente le prestazioni infermieristiche a domicilio agli aventi diritto. La richiesta parte dal medico di famiglia; la Cooperativa Emmanuel è ente accreditato dalla Regione Campania e può essere scelta come erogatore del servizio."
     },
     {
+      private: true,
       question: "Qual è la differenza tra infermiere ASL e infermiere privato?",
       answer: "L'infermiere tramite ASL (ADI) è gratuito ma richiede la prescrizione del medico e l'autorizzazione del Distretto, con tempi di alcuni giorni. L'infermiere privato si attiva in 24-48 ore senza prescrizione, con tariffe concordate. Molte famiglie iniziano con il servizio privato in attesa dell'attivazione dell'ADI."
     },
@@ -5405,7 +5405,7 @@ const InfermiereDomicilioPage = () => {
   const schemaFAQ = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": faqs.map((faq) => ({
+    "mainEntity": faqs.filter((f2) => !("private" in f2 && f2.private)).map((faq) => ({
       "@type": "Question",
       "name": faq.question,
       "acceptedAnswer": {
@@ -5429,8 +5429,8 @@ const InfermiereDomicilioPage = () => {
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs(Helmet, { children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("title", { children: "Infermiere a Domicilio Napoli – tramite ASL (ADI) o privato | Emmanuel" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("meta", { name: "description", content: "Infermiere a domicilio a Napoli: gratuito tramite ASL con l'ADI per gli aventi diritto, oppure privato in 24-48 ore. Medicazioni, terapie, prelievi, monitoraggio. Cooperativa Emmanuel accreditata Regione Campania." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("title", { children: "Infermiere a Domicilio Napoli – tramite ASL (ADI) | Cooperativa Emmanuel" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("meta", { name: "description", content: "Infermiere a domicilio a Napoli tramite ASL con l'Assistenza Domiciliare Integrata (ADI), gratuito per gli aventi diritto. Medicazioni, terapie, prelievi, monitoraggio. Cooperativa Emmanuel accreditata Regione Campania." }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("meta", { name: "keywords", content: "infermiere domicilio ASL Napoli, infermiere a domicilio Napoli, assistenza infermieristica domiciliare Napoli, infermiere ADI Napoli, infermiere domicilio Napoli, infermiere a casa Napoli, assistenza infermieristica domiciliare, cure infermieristiche Napoli" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("link", { rel: "canonical", href: "https://cooperativaemmanuel.it/infermiere-domicilio-napoli" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("meta", { property: "og:type", content: "website" }),
@@ -5455,8 +5455,8 @@ const InfermiereDomicilioPage = () => {
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-lg text-gray-600 leading-relaxed mb-8", children: "Dalla somministrazione di terapie farmacologiche al cambio di medicazioni, dal monitoraggio di parametri vitali alle gestioni di accessi vascolari: i nostri infermieri sanno come prendersi cura con dedizione e professionalità." })
       ] }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(FadeInSection, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mb-16 bg-blue-50 rounded-lg p-8 md:p-10", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl font-bold text-gray-900 mb-6", children: "Infermiere a domicilio tramite ASL Napoli (ADI) o privato" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid md:grid-cols-2 gap-8", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl font-bold text-gray-900 mb-6", children: "Infermiere a domicilio tramite ASL Napoli (ADI)" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `grid gap-8 ${""}`, children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white rounded-lg p-6 shadow", children: [
             /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-xl font-bold text-gray-900 mb-3", children: "Tramite ASL: gratuito con l'ADI" }),
             /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-gray-700 mb-3", children: [
@@ -5479,20 +5479,7 @@ const InfermiereDomicilioPage = () => {
             ] }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/come-richiedere-adi", className: "text-blue-700 underline font-medium", children: "Come richiedere l'ADI all'ASL →" })
           ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-white rounded-lg p-6 shadow", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-xl font-bold text-gray-900 mb-3", children: "Privato: attivo in 24-48 ore" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-gray-700 mb-3", children: [
-              "Senza prescrizione e senza attese: un infermiere della cooperativa viene a casa per ",
-              /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: "medicazioni, terapie iniettive e infusionali, prelievi, gestione cateteri e stomie, monitoraggio dei parametri" }),
-              ", anche la sera e nei festivi."
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-700 mb-3", children: "È la soluzione ideale per esigenze brevi, per chi non ha i requisiti ADI o nell'attesa che l'ASL autorizzi il servizio." }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: `tel:${CONTACT_INFO.phone}`, className: "text-blue-700 underline font-medium", children: [
-              "Chiama ",
-              CONTACT_INFO.phone,
-              " →"
-            ] })
-          ] })
+          SHOW_PRIVATE_SERVICES
         ] })
       ] }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(FadeInSection, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mb-16", children: [
@@ -5557,7 +5544,7 @@ const InfermiereDomicilioPage = () => {
       ] }) }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(FadeInSection, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "mb-16", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl font-bold text-gray-900 mb-10", children: "Domande Frequenti su Infermieri a Domicilio" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-6", children: faqs.map((faq, index) => /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { className: "bg-white rounded-lg shadow p-6 cursor-pointer hover:shadow-lg transition-shadow group", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-6", children: faqs.filter((f2) => !("private" in f2 && f2.private)).map((faq, index) => /* @__PURE__ */ jsxRuntimeExports.jsxs("details", { className: "bg-white rounded-lg shadow p-6 cursor-pointer hover:shadow-lg transition-shadow group", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("summary", { className: "font-bold text-gray-900 text-lg flex items-center justify-between", children: [
             faq.question,
             /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "group-open:rotate-180 transition-transform", children: "▼" })

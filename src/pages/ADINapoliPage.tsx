@@ -32,7 +32,7 @@ const ADINapoliPage = () => {
     },
     {
       question: 'Quanto tempo prima iniziano i servizi?',
-      answer: 'Con SSN: 5-10 giorni lavorativi dopo autorizzazione ASL. Percorso privato: entro 24-48 ore dal primo contatto.'
+      answer: 'In genere 5-10 giorni lavorativi dopo l\'autorizzazione dell\'ASL. Dal primo contatto ti seguiamo in tutti i passaggi per accelerare l\'attivazione.'
     },
     {
       question: 'Quali professionisti intervengono?',
@@ -160,7 +160,6 @@ const ADINapoliPage = () => {
               <li><strong>Avvio a domicilio</strong>: infermieri, fisioterapisti e OSS iniziano le prestazioni previste dal piano, coordinandosi con il medico curante.</li>
             </ol>
             <p className="text-gray-700">
-              Se i requisiti per l'ADI non sono presenti, o nell'attesa dell'autorizzazione, è possibile attivare <Link to="/infermiere-domicilio-napoli" className="text-blue-700 underline font-medium">l'infermiere a domicilio in forma privata</Link> entro 24-48 ore.
               Qui trovi la <Link to="/come-richiedere-adi" className="text-blue-700 underline font-medium">procedura completa per richiedere l'ADI in Campania</Link>.
             </p>
           </section>
@@ -271,7 +270,7 @@ const ADINapoliPage = () => {
                 <p className="text-gray-700">Pozzuoli, Portici, Ercolano, Torre del Greco, Giugliano in Campania, Casoria, Afragola, Acerra, Frattamaggiore, Frattaminore</p>
               </div>
             </div>
-            <p className="text-gray-600 mt-6">Garantiamo intervento rapido (24-48 ore) su tutto il territorio con team coordinati e professionali.</p>
+            <p className="text-gray-600 mt-6">Interveniamo su tutto il territorio con team coordinati e professionali.</p>
           </section>
         </FadeInSection>
 

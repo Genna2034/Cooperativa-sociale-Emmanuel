@@ -34,7 +34,7 @@ const ChatWidget = () => {
   const quickReplies = [
     "Informazioni sui servizi ADI",
     "Come prenotare una visita",
-    "Costi e tariffe",
+    "Costi dell'ADI",
     "Orari di apertura",
     "Contatti diretti"
   ];
@@ -42,7 +42,7 @@ const ChatWidget = () => {
   const autoResponses: { [key: string]: string } = {
     "informazioni sui servizi adi": "La Cooperativa Emmanuel offre servizi di Assistenza Domiciliare Integrata accreditati con la Regione Campania. I servizi includono visite mediche, assistenza infermieristica, fisioterapia e supporto psicologico. Vuoi maggiori dettagli su un servizio specifico?",
     "come prenotare una visita": "Puoi prenotare una visita in diversi modi: 1) Online tramite il nostro modulo di prenotazione 2) Chiamando il +39 081 7877064 3) Inviando una email a cooperativa.emmanuel@outlook.it. La prima consulenza è sempre gratuita!",
-    "costi e tariffe": "I servizi ADI sono gratuiti per gli aventi diritto con prescrizione medica. Per i servizi privati, offriamo tariffe competitive e trasparenti. Contattaci per un preventivo personalizzato gratuito.",
+    "costi dell'adi": "L'Assistenza Domiciliare Integrata (ADI) è a carico del Servizio Sanitario Nazionale ed è gratuita per gli aventi diritto: la richiesta parte dal medico di famiglia e viene autorizzata dall'ASL. Contattaci e ti spieghiamo come attivarla.",
     "orari di apertura": "Siamo aperti dal Lunedì al Venerdì dalle 9:00 alle 18:00 e il Sabato dalle 9:00 alle 13:00. Per emergenze, abbiamo un servizio di reperibilità 24/7.",
     "contatti diretti": `Puoi contattarci direttamente: 📞 ${CONTACT_INFO.phone} ✉️ ${CONTACT_INFO.email}. Siamo sempre disponibili per aiutarti!`
   };

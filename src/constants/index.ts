@@ -41,6 +41,10 @@ export const ADI_SERVICES = [
   'Somministrazione farmaci',
 ];
 
+// Assistenza privata (a pagamento): nascosta per il momento.
+// Metti true per mostrare di nuovo card, riquadri e FAQ dedicati.
+export const SHOW_PRIVATE_SERVICES = false;
+
 export const EXTRA_SERVICES = [
   'Assistenza alla persona (igiene, pasti, deambulazione)',
   'Compagnia e sorveglianza domiciliare',
